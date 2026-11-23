@@ -1,0 +1,8 @@
+1_Metal
+2_Plastic
+3_Paper
+4_Organic
+5_SpecialCare
+6_Glass
+7_Textile
+8_Other
