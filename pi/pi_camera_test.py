@@ -24,7 +24,11 @@ ok, frame = cap.read()
 cap.release()
 if not ok:
     raise SystemExit('No picture from the webcam. Is it plugged into the Pi?')
-cv2.imwrite(str(ROOT / 'pi_test.jpg'), frame)
+from datetime import datetime
+CAPTURES = ROOT / 'captures'
+CAPTURES.mkdir(exist_ok=True)                                     # creates the folder if it's missing
+photo = CAPTURES / f'pi_{datetime.now():%Y%m%d_%H%M%S}.jpg'       # e.g. pi_20261214_051500.jpg
+cv2.imwrite(str(photo), frame)
 
 # 2. Prepare it the same way as in training: centre square, RGB, 224x224
 h, w = frame.shape[:2]
@@ -44,4 +48,4 @@ probs = interp.get_tensor(out['index'])[0]
 print(f'Photo size: {w}x{h}')
 print(f'Prediction: {labels[int(probs.argmax())]}  {probs.max():.0%}')
 print(f'Inference time: {np.median(times) * 1000:.0f} ms per image (target: under 500 ms)')
-print('Photo saved as pi_test.jpg')
+print(f'Photo saved as {photo.relative_to(ROOT)}')
